@@ -1,0 +1,56 @@
+mode: server
+
+# Tunnel listener — clients connect here
+# Use port 443 to look like normal HTTPS traffic
+tunnel: "0.0.0.0:443"
+
+# Transport: tcpmux, wsmux, wssmux
+# IMPORTANT: Use "wssmux" in censored networks (Iran, China, etc.)
+# Plain tcpmux gets detected and blocked by DPI within seconds.
+transport: wssmux
+
+# Pre-shared key (must match client)
+psk: "change-me-to-a-strong-secret"
+
+# WebSocket paths (for wsmux/wssmux)
+paths:
+  - /ws
+  - /cdn-cgi/connect
+  - /api/v1/stream
+
+# TLS settings (required for wssmux)
+# Generate self-signed cert:
+#   openssl req -x509 -newkey rsa:2048 -nodes \
+#     -keyout server.key -out server.crt -days 3650 \
+#     -subj "/CN=cdn.cloudflare.com"
+tls:
+  cert_file: /etc/bordbar/server.crt
+  key_file: /etc/bordbar/server.key
+
+# Port mappings: listen on server, forward through tunnel
+maps:
+  - listen: "0.0.0.0:8553"
+    target: "127.0.0.1:2096"
+#  - listen: "0.0.0.0:8554"
+#    target: "127.0.0.1:2097"
+
+# SMUX tuning
+smux:
+  version: 1
+  max_frame_size: 32768
+  max_receive_buffer: 4194304
+  max_stream_buffer: 2097152
+  keepalive_interval: 10
+  keepalive_timeout: 30
+
+# Advanced TCP settings
+advanced:
+  keepalive: 30
+  nodelay: true
+
+# Obfuscation (optional, not needed with TLS)
+obfuscation:
+  enabled: false
+
+logging:
+  level: info

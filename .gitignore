@@ -1,0 +1,27 @@
+# Binaries
+bordbar
+bordbar-*
+*.exe
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test/local configs
+test-*.yaml
+live-*.yaml
+*.log
+
+# TLS certificates (sensitive)
+*.pem
+*.key
+*.crt
+
+# Deploy configs with real credentials
+deploy/

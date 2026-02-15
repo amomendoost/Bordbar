@@ -1,0 +1,50 @@
+mode: client
+
+# Server tunnel address
+remote: "YOUR-SERVER-IP:443"
+
+# Local target to forward traffic to (e.g. Xray, V2Ray)
+target: "127.0.0.1:2096"
+
+# Transport: must match server
+transport: wssmux
+
+# Pre-shared key (must match server)
+psk: "change-me-to-a-strong-secret"
+
+# WebSocket paths (must match server)
+paths:
+  - /ws
+  - /cdn-cgi/connect
+  - /api/v1/stream
+
+# TLS settings
+tls:
+  sni: cdn.cloudflare.com    # SNI for TLS handshake
+  insecure: true              # true for self-signed certs
+
+# Connection pool
+pool:
+  size: 3               # Number of persistent tunnel connections
+  max_streams: 200       # Max multiplexed streams per connection
+
+# SMUX tuning
+smux:
+  version: 1
+  max_frame_size: 32768
+  max_receive_buffer: 4194304
+  max_stream_buffer: 2097152
+  keepalive_interval: 10
+  keepalive_timeout: 30
+
+# Advanced TCP settings
+advanced:
+  keepalive: 30
+  nodelay: true
+
+# Obfuscation (optional, not needed with TLS)
+obfuscation:
+  enabled: false
+
+logging:
+  level: info
